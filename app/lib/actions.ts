@@ -100,7 +100,7 @@ export async function updateInvoice(id: string, prevState: State, formData: Form
   redirect('/dashboard/invoices');
 }
 
-export async function deleteInvoice(id: string): Promise<void> {
+export async function deleteInvoice(id: string, _formData: FormData): Promise<void> {
   try {
     await sql`DELETE FROM invoices WHERE id=${id}`;
     revalidatePath('/dashboard/invoices');
